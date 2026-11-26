@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · Velvet V6 · Liberty Garage</title>
+<meta name="description" content="Liberty Garage: free fan-made mods for Grand Theft Auto IV: The Complete Edition.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">Liberty Garage</a><nav class="main"><a href="../index.html">Home</a><a href="../tandem-t6/index.html">Tandem T6</a><a href="../roadster-x/index.html">Roadster X</a><a href="index.html" aria-current="page">Velvet V6</a><a href="../loft-l5/index.html">Loft L5</a><a href="../versions.html">Versions</a><a href="../help/index.html">Help</a><a href="../about.html">About</a></nav></header>
+<main>
+<nav class="subnav"><a href="index.html">Overview</a><a href="install.html" aria-current="page">Install</a><a href="controls.html">Controls</a><a href="changelog.html">Changelog</a><a href="credits.html">Credits & terms</a><a href="../versions.html">Version numbers</a></nav>
+<article>
+<h1 id="installing-velvet-v6">Installing Velvet V6</h1>
+<p>Installing takes about five minutes. You copy one folder into the game and paste three lines into three text files. There is no installer, and nothing in the game's own <code>common</code> folder is changed.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ol><li>Back up your GTA IV folder (or at least <code>update\</code>).</li><li>Install FusionFix (see the <a href="../help/index.html#requirements">README's requirements</a>). Start the game once to check that it works, then close it.</li><li>Find your GTA IV folder: it is the one with <code>GTAIV.exe</code> in it. On Steam it is usually <code>Steam\steamapps\common\Grand Theft Auto IV\GTAIV</code>.</li></ol>
+<h2 id="what-s-in-the-zip">What's in the zip</h2>
+<pre><code>VelvetV6-&lt;version&gt;\
+  Game Folder\
+    update\z-VelvetV6\velvetv6.img     the car (model and textures)
+    update\common\text\&lt;language&gt;6.gxt     the car&#x27;s name (7 languages)
+  Data Lines\
+    vehicles.ide.txt  carcols.dat.txt  handling.dat.txt   one line each, to paste
+  README.txt  LICENSE.txt  CHANGELOG.txt  SHA256SUMS.txt  manifest.json</code></pre>
+<h2 id="install">Install</h2>
+<ol><li>Download <code>VelvetV6-&lt;version&gt;.zip</code> from the <a href="index.html#download">download section</a> and unzip it. To check the download, compare the files with <code>SHA256SUMS.txt</code>.</li><li>Open the zip's <code>Game Folder</code> and copy its <code>update</code> folder into your GTA IV folder. Let it merge with the <code>update</code> folder that is already there; you don't need to replace any existing file.</li><li>Add the three data lines. In your GTA IV folder, open <code>update\common\data</code>: Never edit the files in <code>common\data</code> itself. <code>Data Lines</code>. Each <code>.txt</code> file says where its line goes:<ul><li>If <code>vehicles.ide</code>, <code>carcols.dat</code> or <code>handling.dat</code> is missing there, copy it in from <code>common\data</code> first.</li><li>If another add-on car already put these files there, keep them and add our lines to them.</li><li>Open each file in a plain text editor (Notepad works) and paste the line from the matching <code>.txt</code> file in<ul><li><code>vehicles.ide</code>: inside the <code>cars</code> section, just before that section's <code>end</code> line</li><li><code>carcols.dat</code>: inside the <code>car3</code> section, just before that section's <code>end</code> line</li><li><code>handling.dat</code>: on its own line among the other car rows</li></ul></li><li>Paste the lines exactly as they are (they contain tabs) and save as plain text.</li></ul></li><li>Start the game and spawn <strong><code>velvetv6</code></strong> with your trainer. With Liberty's Legacy, add <code>velvetv6</code> on its own line to the trainer's add-on car list (<code>Liberty&#x27;s Legacy\Lists\addon_vehicle_models.txt</code> in your GTA IV folder), and the car shows up in its add-on vehicles menu.</li></ol>
+<h3 id="on-a-mac-with-crossover">On a Mac with CrossOver</h3>
+<p>Do the same steps inside your CrossOver bottle:</p>
+<ol><li>In CrossOver, open the bottle's C: drive and go to the GTA IV folder, usually <code>Program Files (x86)\Steam\steamapps\common\Grand Theft Auto IV\GTAIV</code>.</li><li>Follow steps 1 to 4 above in that folder.</li></ol>
+<h2 id="uninstall">Uninstall</h2>
+<ol><li>Delete these from your GTA IV folder: <code>japanese6.gxt</code>, <code>russian6.gxt</code> and <code>spanish6.gxt</code>. Check first that no other mod uses them.<ul><li>the folder <code>update\z-VelvetV6\</code></li><li>the seven text files <code>update\common\text\american6.gxt</code>, <code>french6.gxt</code>, <code>german6.gxt</code>, <code>italian6.gxt</code>,</li></ul></li><li>Remove the three Velvet V6 lines from <code>vehicles.ide</code>, <code>carcols.dat</code> and <code>handling.dat</code> in <code>update\common\data</code>. If you copied those files there only for this mod and no other mod uses them, you can delete them instead.</li><li>If you added <code>velvetv6</code> to your trainer's add-on list, remove that line too.</li><li>Before you uninstall, don't leave the car in a safehouse garage. Get out of it somewhere else, then save.</li></ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table"><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td>The trainer can't spawn <code>velvetv6</code>, or the game says the model isn't found</td><td>Check that <code>update\z-VelvetV6\velvetv6.img</code> is in place and that the <code>vehicles.ide</code> line is inside the <code>cars</code> section of <code>update\common\data\vehicles.ide</code>.</td></tr><tr><td>The game crashes while loading after you added the lines</td><td>A data line is broken or in the wrong section. Paste it again from <code>Data Lines</code>, with its tabs. Make sure the <code>VELVETV6</code> row is in <code>handling.dat</code>, because the <code>vehicles.ide</code> line refers to it.</td></tr><tr><td>The car's name shows as <code>VELVETV6</code> or nothing at all</td><td>The text files <code>update\common\text\*6.gxt</code> are missing, or another mod replaced them (see Known issues in the README).</td></tr><tr><td>The engine is silent</td><td>That's expected for the add-on version: see Known issues in the README. The replace versions have the replaced car's sounds.</td></tr></tbody></table></div>
+</article>
+</main>
+<footer>
+<p>Liberty Garage mods are free and non-commercial. They are unofficial fan-made mods, not affiliated with,
+endorsed by or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto and Grand Theft Auto IV are
+trademarks of Take-Two Interactive Software.</p>
+<p><a href="../about.html">Terms and credits</a> · <a href="../help/report-bugs.html">Report a bug</a> · <a href="https://discord.gg/zFM2x8nn38" rel="noopener">LibertyGrage Discord</a></p>
+</footer>
+</body>
+</html>
